@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Bike Driving 3D Cheat Codes</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #0f0f0f; color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        /* Header */
+        .header { background: linear-gradient(45deg, #cc0000, #800000); padding: 20px; text-align: center; border-bottom: 4px solid #fff; }
+        .dev-name { font-size: 1.2rem; font-weight: bold; color: #ffeb3b; margin-bottom: 10px; }
+        .app-links a { display: inline-block; padding: 8px 15px; margin: 5px; background: white; color: #cc0000; text-decoration: none; border-radius: 20px; font-weight: bold; font-size: 0.8rem; }
+        
+        /* Navigation */
+        .nav { display: flex; overflow-x: auto; background: #222; padding: 10px; white-space: nowrap; }
+        .nav button { background: none; border: 1px solid #555; color: white; padding: 10px 20px; margin-right: 10px; border-radius: 5px; cursor: pointer; }
+        .nav button.active { background: #cc0000; border-color: #cc0000; }
+        
+        /* Content Area */
+        .container { padding: 15px; max-width: 600px; margin: 0 auto; min-height: 400px; }
+        
+        /* List Items */
+        .cheat-card { background: #1e1e1e; padding: 15px; margin-bottom: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid #cc0000; animation: fadeIn 0.5s; }
+        .cheat-name { font-size: 1.1rem; font-weight: 500; }
+        .cheat-code { font-size: 1.2rem; font-weight: bold; color: #ff4444; background: #333; padding: 5px 10px; border-radius: 5px; }
+        
+        /* About Section */
+        .about-btn { display: block; width: 100%; text-align: left; padding: 15px; background: #333; color: white; margin-bottom: 10px; text-decoration: none; border-radius: 5px; border-left: 5px solid #2196F3; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="dev-name" id="displayDevName">IBD3B ALL CHEAT CODES 2026...</div>
+        <div class="app-links" id="headerLinks">
+            <!-- Links will load here from Firebase -->
+        </div>
+    </div>
+
+    <div class="nav">
+        <button onclick="showCategory('home')" class="active" id="btn-home">HOME</button>
+        <button onclick="showCategory('cars')" id="btn-cars">CARS</button>
+        <button onclick="showCategory('bikes')" id="btn-bikes">BIKES</button>
+        <button onclick="showCategory('rgs')" id="btn-rgs">RGS TOOL</button>
+        <button onclick="showCategory('animals')" id="btn-animals">ANIMALS</button>
+        <button onclick="showCategory('planes')" id="btn-planes">PLANES</button>
+        <button onclick="showCategory('dial')" id="btn-dial">DIAL CALL</button>
+        <button onclick="showCategory('about')" id="btn-about">ABOUT</button>
+    </div>
+
+    <div class="container" id="contentArea">
+        <h3 style="text-align:center; color:#777; margin-top:50px;">Select a Category</h3>
+    </div>
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+  import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-database.js";
+
+  // ⚠️ WAHE SAME CONFIG YAHAN BHI PASTE KARO ⚠️
+  const firebaseConfig = {
+  apiKey: "AIzaSyCd9JQ3PkmlpFIOw8MxG-r-VpD9A1Wi8xE",
+  authDomain: "ibd3d-ce083.firebaseapp.com",
+  databaseURL: "https://ibd3d-ce083-default-rtdb.firebaseio.com",
+  projectId: "ibd3d-ce083",
+  storageBucket: "ibd3d-ce083.firebasestorage.app",
+  messagingSenderId: "246785021050",
+  appId: "1:246785021050:web:634fcfe0a2dd9c343e97c3"
+};
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // --- Load Global Settings ---
+  const settingsRef = ref(db, 'settings');
+  onValue(settingsRef, (snap) => {
+      const data = snap.val();
+      if(data) {
+          document.getElementById('displayDevName').innerHTML = "My Name:- " + data.devName;
+          document.getElementById('headerLinks').innerHTML = `
+              <a href="${data.gameLink}">GAME LINK</a>
+              <a href="${data.appLink}">APP LINK</a>
+              <a href="${data.ytLink}">YOUTUBE</a>
+          `;
+      }
+  });
+
+  // --- Navigation Logic ---
+  window.showCategory = function(cat) {
+      // Highlight button
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-' + cat).classList.add('active');
+
+      const content = document.getElementById('contentArea');
+      content.innerHTML = "<p style='text-align:center'>Loading Codes...</p>";
+
+      if (cat === 'home') {
+          content.innerHTML = `
+            <h2 style="text-align:center; margin-bottom:20px;">Welcome to Cheat Codes 2026</h2>
+            <div onclick="showCategory('cars')" class="cheat-card" style="cursor:pointer; justify-content:center; background:#cc0000;">CARS CHEAT CODES ></div>
+            <div onclick="showCategory('bikes')" class="cheat-card" style="cursor:pointer; justify-content:center; background:#cc0000;">BIKES CHEAT CODES ></div>
+            <div onclick="showCategory('rgs')" class="cheat-card" style="cursor:pointer; justify-content:center; background:#cc0000;">RGS TOOLS ></div>
+            <div onclick="showCategory('animals')" class="cheat-card" style="cursor:pointer; justify-content:center; background:#cc0000;">ANIMALS ></div>
+          `;
+      } 
+      else if (cat === 'about') {
+          onValue(ref(db, 'aboutLinks'), (snap) => {
+              content.innerHTML = "<h2 style='text-align:center; margin-bottom:15px;'>About & Links</h2>";
+              snap.forEach(child => {
+                  const l = child.val();
+                  content.innerHTML += `<a href="${l.url}" class="about-btn" target="_blank">${l.title} 🔗</a>`;
+              });
+          });
+      }
+      else {
+          // Load Codes for Categories
+          onValue(ref(db, cat), (snap) => {
+              content.innerHTML = "";
+              if(!snap.exists()) {
+                  content.innerHTML = "<p style='text-align:center'>No codes found yet.</p>";
+                  return;
+              }
+              snap.forEach(child => {
+                  const item = child.val();
+                  content.innerHTML += `
+                      <div class="cheat-card">
+                          <div class="cheat-name">${item.name}</div>
+                          <div class="cheat-code">${item.code}</div>
+                      </div>
+                  `;
+              });
+          });
+      }
+  }
+
+  // Load Home by default
+  showCategory('home');
+
+</script>
+
+</body>
+</html>
